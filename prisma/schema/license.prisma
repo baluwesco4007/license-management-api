@@ -1,0 +1,13 @@
+model License {
+    id         Int       @id @default(autoincrement())
+    name       String    @unique @db.VarChar(150)
+    totalSeats Int       @default(0)
+    usedSeats  Int       @default(0)
+    status     String    @default("ACTIVE") @db.VarChar(20)
+    expiryDate DateTime?
+    createdAt  DateTime  @default(now())
+    updatedAt  DateTime  @updatedAt
+    version    Int       @default(1)
+
+    @@map("licenses")
+}
